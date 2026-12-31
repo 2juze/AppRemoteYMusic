@@ -1,5 +1,3 @@
-
-import asyncio
 from winrt.windows.media.control import (
     GlobalSystemMediaTransportControlsSessionManager
 )
@@ -14,6 +12,21 @@ async def get_session():
             return session
 
     return None
+
+
+async def get_track_info():
+    session = await get_session()
+
+    if session is None:
+        return None
+
+    properties = await session.try_get_media_properties_async()
+
+    return {
+        "title": properties.title,
+        "artist": properties.artist,
+        "album": properties.album_title,
+    }
 
 
 async def play_pause():
